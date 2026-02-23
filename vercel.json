@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/smtp-test.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/smtp-test",
+      "destination": "/public/smtp-test.html"
+    },
+    {
+      "source": "/smtp-test.html",
+      "destination": "/public/smtp-test.html"
+    }
+  ]
+}

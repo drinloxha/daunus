@@ -71,5 +71,5 @@ Ne disa plane/rajone, lidhjet direkte SMTP ne portet 25/465/587 mund te bllokohe
 Nese shfaqet gabimi:
 `Error: Function Runtimes must have a valid version, for example now-php@1.0.0` 
 
-- Hiqe `runtime` nga `vercel.json` per funksionet Node.js (`api/*.js`) dhe le vetem `maxDuration`.
-- Sigurohu qe deploy po behet nga branch-i ku jane keto ndryshime (ose merge ne `main` para deploy).
+- Per kete repo, mbaje `vercel.json` pa `functions.runtime` (dhe pa `functions` fare nese s'ke nevoje), sepse route-i `api/smtp-test.js` funksionon automatikisht si Node Serverless Function.
+- Nese Build Logs tregojne `Cloning ... (Branch: main, Commit: ...)`, atehere po deploy-on `main`. Duhet me merge/rebase ndryshimet e branch-it tend ne `main` ose me nderru Production Branch te projektit ne branch-in e sakte.

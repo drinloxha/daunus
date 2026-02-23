@@ -17,7 +17,7 @@ export default healthz.noParams();
 
 Ky repo tani ka nje mjet te thjeshte SMTP testues qe mund ta deploy ne Vercel:
 
-- UI: `public/smtp-test.html`
+- UI: `smtp-test/index.html`
 - API serverless: `api/smtp-test.js`
 
 ### Deploy ne Vercel (hap pas hapi)
@@ -29,8 +29,7 @@ Ky repo tani ka nje mjet te thjeshte SMTP testues qe mund ta deploy ne Vercel:
 3. Vercel e detekton automatikisht projektin (nuk ke nevoje per build custom per kete tool).
 4. Kliko **Deploy**.
 5. Pas deploy-it hape njeren prej ketyre URL-ve:
-   - `https://<your-domain>/smtp-test`
-   - `https://<your-domain>/smtp-test.html`
+   - `https://<your-domain>/smtp-test/`
 
 #### Opsioni B: Vercel CLI
 
@@ -42,11 +41,11 @@ vercel --prod
 ```
 
 Pastaj hape:
-- `https://<your-domain>/smtp-test`
+- `https://<your-domain>/smtp-test/`
 
 ### Rruget qe ke gati
 
-- UI: `/smtp-test` (rewrite ne `public/smtp-test.html`)
+- UI: `/smtp-test/` (served directly from `smtp-test/index.html`)
 - API: `POST /api/smtp-test`
 
 ### API request body (`POST /api/smtp-test`)
@@ -71,5 +70,5 @@ Ne disa plane/rajone, lidhjet direkte SMTP ne portet 25/465/587 mund te bllokohe
 Nese shfaqet gabimi:
 `Error: Function Runtimes must have a valid version, for example now-php@1.0.0` 
 
-- Per kete repo, mbaje `vercel.json` pa `functions.runtime` (dhe pa `functions` fare nese s'ke nevoje), sepse route-i `api/smtp-test.js` funksionon automatikisht si Node Serverless Function.
+- Per kete repo nuk perdorim me `vercel.json`, qe shmang totalisht gabimet e tipit `Function Runtimes...`; route-i `api/smtp-test.js` detektohet automatikisht si Node Serverless Function.
 - Nese Build Logs tregojne `Cloning ... (Branch: main, Commit: ...)`, atehere po deploy-on `main`. Duhet me merge/rebase ndryshimet e branch-it tend ne `main` ose me nderru Production Branch te projektit ne branch-in e sakte.
